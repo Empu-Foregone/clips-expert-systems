@@ -1,0 +1,54 @@
+(deftemplate person
+   (slot name)
+   (slot eye-color)
+   (slot hair-color)
+   (slot nationality))
+
+(deffacts people
+   (person (name Anna) (eye-color blue) (hair-color chestnut) (nationality France))
+   (person (name Ivan) (eye-color brown) (hair-color black) (nationality Germany))
+   (person (name Olena) (eye-color green) (hair-color chestnut) (nationality Ukraine))
+   (person (name Petro) (eye-color brown) (hair-color light) (nationality Germany))
+   (person (name Maria) (eye-color blue) (hair-color dark) (nationality France))
+   (person (name Oleg) (eye-color green) (hair-color black) (nationality Ukraine))
+   (person (name Hans) (eye-color brown) (hair-color chestnut) (nationality Germany)))
+
+(defrule find-a
+   (person (name ?n) (eye-color ?e) (hair-color chestnut) (nationality France))
+   (test (or (eq ?e blue) (eq ?e green)))
+   =>
+   (printout t "a) " ?n crlf))
+
+(defrule find-b
+   (person (name ?n) (eye-color ?e) (hair-color ?h))
+   (test (or (neq ?e blue) (neq ?h dark)))
+   (test (not (and (eq ?e light) (eq ?h light))))
+   (test (not (and (eq ?e dark) (eq ?h dark))))
+   =>
+   (printout t "b) " ?n crlf))
+
+(defrule find-c-green
+   (person (name ?n1) (eye-color ?e1) (hair-color ?h1) (nationality Germany))
+   (person (name ?n2) (eye-color green) (hair-color ?h1))
+   (neq ?n1 ?n2)
+   (test (or (eq ?e1 brown) (eq ?e1 blue)))
+   (test (neq ?h1 light))
+   =>
+   (printout t "c) " ?n1 " and " ?n2 crlf))
+
+(defrule find-c-green
+   (person (name ?n1) (eye-color ?e1) (hair-color ?h1) (nationality Germany))
+   (person (name ?n2) (eye-color green) (hair-color ?h1))
+   (neq ?n1 ?n2)
+   (test (or (eq ?e1 brown) (eq ?e1 blue)))
+   (test (neq ?h1 light))
+   =>
+   (printout t "c) " ?n1 " and " ?n2 crlf))
+
+(defrule find-c-brown
+   (person (name ?n1) (eye-color ?e1) (hair-color chestnut) (nationality Germany))
+   (person (name ?n2) (eye-color brown) (hair-color chestnut))
+   (neq ?n1 ?n2)
+   (test (or (eq ?e1 brown) (eq ?e1 blue)))
+   =>
+   (printout t "c) " ?n1 " and " ?n2 crlf))
