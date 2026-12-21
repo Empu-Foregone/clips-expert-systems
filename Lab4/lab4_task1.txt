@@ -1,0 +1,78 @@
+(deftemplate person
+   (slot name)
+   (slot role (allowed-values father mother son male female)))
+
+(deftemplate relation
+   (slot type (allowed-values father-of mother-of parents-of))
+   (slot from)
+   (slot to))
+
+(deffacts family
+   (person (name Tom) (role father))
+   (person (name Susan) (role mother))
+   (person (name John) (role son))
+   (person (name Tom) (role male))
+   (person (name Susan) (role female))
+   (person (name John) (role male))
+   (relation (type father-of) (from Tom) (to John))
+   (relation (type mother-of) (from Susan) (to John))
+   (relation (type parents-of) (from "Tom and Susan") (to John)))
+
+; --- Функції форматування виводу ---
+(deffunction say-relation (?rel ?who ?what)
+   (printout t "The " ?rel " of " ?what " is " ?who "." crlf))
+
+(deffunction say-plural-relation (?rel ?who ?what)
+   (printout t "The " ?rel " of " ?what " are " ?who "." crlf))
+
+(deffunction say-role (?name ?role)
+   (printout t ?name " is a " ?role "." crlf))
+
+(deffunction say-gender (?name ?gender)
+   (printout t ?name " is a " ?gender "." crlf))
+
+; --- Правила ---
+(defrule r1-father
+   (relation (type father-of) (from ?f) (to ?s))
+   =>
+   (say-relation father ?f ?s))
+
+(defrule r2-mother
+   (relation (type mother-of) (from ?m) (to ?s))
+   =>
+   (say-relation mother ?m ?s))
+
+(defrule r3-parents
+   (relation (type parents-of) (from ?p) (to ?s))
+   =>
+   (say-plural-relation parents ?p ?s))
+
+(defrule r4-father-role
+   (person (name ?n) (role father))
+   =>
+   (say-role ?n father))
+
+(defrule r5-mother-role
+   (person (name ?n) (role mother))
+   =>
+   (say-role ?n mother))
+
+(defrule r6-son-role
+   (person (name ?n) (role son))
+   =>
+   (say-role ?n son))
+
+(defrule r7-male-tom
+   (person (name Tom) (role male))
+   =>
+   (say-gender Tom male))
+
+(defrule r8-female-susan
+   (person (name Susan) (role female))
+   =>
+   (say-gender Susan female))
+
+(defrule r9-male-john
+   (person (name John) (role male))
+   =>
+   (say-gender John male))

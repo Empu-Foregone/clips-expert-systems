@@ -1,0 +1,27 @@
+(deftemplate gem
+   (slot hardness)
+   (slot density)
+   (slot color))
+
+(deffacts test-gems
+   (gem (hardness 8.5) (density 3.72) (color yellow)))
+
+; --- Функція перевірки, чи є камінь хризоберилом ---
+(deffunction is-chrysoberyl-p (?h ?d ?c)
+   (if (and (= ?h 8.5)
+            (= ?d 3.72)
+            (member$ ?c (create$ yellow brown green)))
+      then TRUE
+      else FALSE))
+
+; --- Функція виводу результату ---
+(deffunction report-gem (?h ?d ?c)
+   (if (is-chrysoberyl-p ?h ?d ?c)
+      then (printout t "This gem IS chrysoberyl." crlf)
+      else (printout t "This gem is NOT chrysoberyl." crlf)))
+
+; --- Правило: перевірити кожен камінь ---
+(defrule check-gem
+   (gem (hardness ?h) (density ?d) (color ?c))
+   =>
+   (report-gem ?h ?d ?c))
