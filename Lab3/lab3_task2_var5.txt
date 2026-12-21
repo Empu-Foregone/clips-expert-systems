@@ -1,0 +1,19 @@
+(deftemplate gem
+   (slot hardness)
+   (slot density)
+   (slot color))
+
+(deffacts test-gems
+   (gem (hardness 8.5) (density 3.72) (color yellow)))
+
+(defrule is-chrysoberyl
+   (gem (hardness 8.5) (density 3.72) (color ?c))
+   (test (member$ ?c (create$ yellow brown green)))
+   =>
+   (printout t "This gem IS chrysoberyl." crlf))
+
+(defrule not-chrysoberyl
+   (gem (hardness ?h) (density ?d) (color ?c))
+   (test (or (neq ?h 8.5) (neq ?d 3.72) (not (member$ ?c (create$ yellow brown green)))))
+   =>
+   (printout t "This gem is NOT chrysoberyl." crlf))

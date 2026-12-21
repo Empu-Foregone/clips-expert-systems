@@ -1,0 +1,64 @@
+(deftemplate person
+   (slot name)
+   (slot role (allowed-values father mother son male female)))
+
+(deftemplate relation
+   (slot type (allowed-values father-of mother-of parents-of))
+   (slot from)
+   (slot to))
+
+(deffacts family
+   (person (name Tom) (role father))
+   (person (name Susan) (role mother))
+   (person (name John) (role son))
+   (person (name Tom) (role male))
+   (person (name Susan) (role female))
+   (person (name John) (role male))
+   (relation (type father-of) (from Tom) (to John))
+   (relation (type mother-of) (from Susan) (to John))
+   (relation (type parents-of) (from "Tom and Susan") (to John)))
+
+(defrule r1-father
+   (relation (type father-of) (from ?f) (to ?s))
+   =>
+   (printout t "The father of " ?s " is " ?f "." crlf))
+
+(defrule r2-mother
+   (relation (type mother-of) (from ?m) (to ?s))
+   =>
+   (printout t "The mother of " ?s " is " ?m "." crlf))
+
+(defrule r3-parents
+   (relation (type parents-of) (from ?p) (to ?s))
+   =>
+   (printout t "The parents of " ?s " are " ?p "." crlf))
+
+(defrule r4-father-role
+   (person (name ?n) (role father))
+   =>
+   (printout t ?n " is a father." crlf))
+
+(defrule r5-mother-role
+   (person (name ?n) (role mother))
+   =>
+   (printout t ?n " is a mother." crlf))
+
+(defrule r6-son-role
+   (person (name ?n) (role son))
+   =>
+   (printout t ?n " is a son." crlf))
+
+(defrule r7-male-tom
+   (person (name Tom) (role male))
+   =>
+   (printout t "Tom is a male." crlf))
+
+(defrule r8-female-susan
+   (person (name Susan) (role female))
+   =>
+   (printout t "Susan is a female." crlf))
+
+(defrule r9-male-john
+   (person (name John) (role male))
+   =>
+   (printout t "John is a male." crlf))
