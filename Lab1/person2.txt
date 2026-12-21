@@ -1,0 +1,9 @@
+(deftemplate person
+   (multislot name)
+   (slot age (type INTEGER))
+   (slot gender (allowed-values male female)))
+
+(deffacts people
+   (person (name Berta Ida) (age 30) (gender female))
+   (person (name Ivan) (age 25) (gender male))
+   (person (name Olena) (age 40) (gender female)))
